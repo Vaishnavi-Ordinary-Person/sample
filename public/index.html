@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vibe Quotes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>✨ Vibe Quote Generator ✨</h1>
+  <p id="quote">Click the button!</p>
+  <button onclick="getQuote()">New Quote</button>
+
+  <script>
+    async function getQuote() {
+      const res = await fetch("/api/quote");
+      const data = await res.json();
+      document.getElementById("quote").innerText = data.quote;
+    }
+  </script>
+</body>
+</html>
